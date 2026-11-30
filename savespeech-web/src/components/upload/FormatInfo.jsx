@@ -10,7 +10,7 @@ const FORMAT_DETAILS = [
   },
   {
     ext: "MP3",
-    icon: "ri-file-music-2-line",
+    icon: "ri-file-music-line",
     color: "text-violet-400",
     desc: "Format populer, terkompresi. Cocok untuk rekaman umum.",
   },

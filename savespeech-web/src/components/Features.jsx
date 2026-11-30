@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import AudioDeletedIcon from "./icons/AudioDeletedIcon";
 
 const FEATURES = [
   {
@@ -29,7 +30,7 @@ const FEATURES = [
   {
     title: "Audio Dihapus Otomatis",
     desc: "Berkas suara disimpan sementara dengan nama acak (UUID) dan langsung dihapus permanen begitu proses analisis selesai.",
-    icon: "ri-delete-bin-shield-line",
+    icon: "audio-deleted",
     accent: "from-emerald-400 to-teal-500",
   },
   {
@@ -72,9 +73,14 @@ export default function Features() {
               className="glass-surface rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-violet-400/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.2)] group"
             >
               <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-5 group-hover:border-cyan-400/40 transition-colors">
-                <i
-                  className={`${feat.icon} text-2xl bg-gradient-to-r ${feat.accent} bg-clip-text text-transparent`}
-                />
+                {feat.icon === "audio-deleted" ? (
+                  <AudioDeletedIcon className="h-6 w-6 text-emerald-400" />
+                ) : (
+                  <i
+                    className={`${feat.icon} text-2xl bg-gradient-to-r ${feat.accent} bg-clip-text text-transparent`}
+                    aria-hidden="true"
+                  />
+                )}
               </div>
               <h3 className="text-lg font-bold text-white mb-2.5 group-hover:text-cyan-300 transition-colors">
                 {feat.title}

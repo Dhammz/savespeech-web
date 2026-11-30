@@ -257,7 +257,7 @@ export default function Register() {
           type={showConfirm ? "text" : "password"}
           autoComplete="new-password"
           placeholder="Ulangi kata sandi"
-          icon="ri-lock-check-line"
+          icon="ri-lock-password-line"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           onBlur={() => setTouched((p) => ({ ...p, confirmPassword: true }))}

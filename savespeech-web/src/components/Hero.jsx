@@ -103,7 +103,7 @@ export default function Hero() {
               to="/analisis"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-white bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 hover:opacity-95 transition-all shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:shadow-[0_0_40px_rgba(34,211,238,0.65)]"
             >
-              <i className="ri-waveform-line text-lg" />
+              <i className="ri-equalizer-line text-lg" />
               <span>Analisis Percakapan</span>
             </Link>
             <a

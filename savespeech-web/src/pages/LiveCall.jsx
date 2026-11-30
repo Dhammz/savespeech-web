@@ -144,7 +144,7 @@ export default function LiveCall() {
                     onClick={stopCall}
                     className="shadow-[0_0_20px_rgba(239,68,68,0.4)]"
                   >
-                    <i className="ri-phone-off-line text-lg" />
+                    <i className="ri-phone-line text-lg" />
                     <span>Akhiri Panggilan</span>
                   </Button>
                 )}

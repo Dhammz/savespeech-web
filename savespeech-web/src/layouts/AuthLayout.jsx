@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import WaveformCanvas from "../components/WaveformCanvas";
+import AudioDeletedIcon from "../components/icons/AudioDeletedIcon";
 
 const HIGHLIGHTS = [
   {
@@ -14,7 +15,7 @@ const HIGHLIGHTS = [
     desc: "Aturan prioritas tinggi (override) ketika terdeteksi permintaan kode OTP, PIN, atau password.",
   },
   {
-    icon: "ri-delete-bin-shield-line",
+    icon: "audio-deleted",
     title: "Privasi & Penghapusan Otomatis",
     desc: "Pemrosesan transkripsi Whisper lokal; rekaman suara langsung dihapus setelah analisis selesai.",
   },
@@ -92,7 +93,11 @@ export default function AuthLayout({ title, subtitle, children }) {
                   className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10"
                 >
                   <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-400/25 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
-                    <i className={`${item.icon} text-lg`} />
+                    {item.icon === "audio-deleted" ? (
+                      <AudioDeletedIcon className="h-5 w-5" />
+                    ) : (
+                      <i className={`${item.icon} text-lg`} aria-hidden="true" />
+                    )}
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">{item.title}</h3>
