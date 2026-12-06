@@ -6,20 +6,23 @@
  * format error FastAPI, dan trigger auto-logout pada respon 401.
  */
 
-const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").replace(/\/+$/, "");
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "/api" : "http://localhost:8000/api")
+).replace(/\/+$/, "");
 
 /**
  * Normalisasi URL endpoint agar tidak terjadi duplikasi '/api/api'.
  * Contoh:
- *   normalizeUrl("/auth/login")     -> "http://localhost:8000/api/auth/login"
- *   normalizeUrl("/api/auth/login") -> "http://localhost:8000/api/auth/login"
+ *   normalizeUrl("/auth/login")     -> "/api/auth/login" in production
+ *   normalizeUrl("/api/auth/login") -> "/api/auth/login" in production
  */
 export function normalizeUrl(endpoint) {
   let path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
-  if (BASE_URL.endsWith("/api") && path.startsWith("/api/")) {
+  if (API_BASE_URL.endsWith("/api") && path.startsWith("/api/")) {
     path = path.slice(4);
   }
-  return `${BASE_URL}${path}`;
+  return `${API_BASE_URL}${path}`;
 }
 
 /**

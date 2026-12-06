@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useAuth } from "../context/useAuth";
+import { API_BASE_URL } from "../utils/fetcher";
 
 /**
  * Hook untuk mengelola panggilan telepon langsung (Realtime Call).
@@ -88,12 +89,14 @@ export function useRealtimeCall() {
       }
 
       // 2. Buka koneksi WebSocket ke Backend FastAPI
-      const wsUrlBase = (import.meta.env.VITE_API_URL || "http://localhost:8000/api")
-        .replace(/^http/, "ws")
-        .replace(/\/api\/?$/, "");
-      const fullWsUrl = `${wsUrlBase}/api/ws/live-call${token ? `?token=${encodeURIComponent(token)}` : ""}`;
+      const wsUrl = new URL(API_BASE_URL, window.location.origin);
+      wsUrl.protocol = wsUrl.protocol === "https:" ? "wss:" : "ws:";
+      wsUrl.pathname = `${wsUrl.pathname.replace(/\/api\/?$/, "")}/api/ws/live-call`;
+      if (token) {
+        wsUrl.searchParams.set("token", token);
+      }
 
-      const ws = new WebSocket(fullWsUrl);
+      const ws = new WebSocket(wsUrl);
       wsRef.current = ws;
 
       ws.onopen = () => {
